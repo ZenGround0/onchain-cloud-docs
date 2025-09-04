@@ -65,15 +65,11 @@
 
         <div class="mermaid">
 flowchart TB
-    Start([Start]) --> SP_Init[Storage Provider<br/>Initializes Curio]
+    Start([Start]) --> SP_Init[Initialize Curio]
     
-    SP_Init --> SP_Reg[Register with Onchain<br/>Service Registry]
+    SP_Init --> SP_Reg[From curio UI <br/>register id with onchain<br/>Service Registry]
     
-    SP_Reg --> SP_Config[Configure Service:<br/>- Specify warm storage<br/>- Register public key<br/>- Set onchain entity]
-    
-    SP_Config --> SP_UI[Configure via<br/>Curio Web UI]
-    
-    SP_UI --> SP_Run[Run Curio with<br/>Public Service]
+    SP_Reg --> SP_Run[Run Curio with<br/>public PDP Service]
     
     SP_Run --> SP_Ready{Storage Provider<br/>Ready}
     
@@ -83,23 +79,21 @@ flowchart TB
     
     Client_Upload --> Client_Sign[Client Signs<br/>Payment Transaction]
     
-    Client_Sign --> Curio_Forward[Curio Forwards Transaction<br/>to Warm Storage<br/>Smart Contract]
+    Client_Sign --> Curio_Forward[Curio forwards transaction<br/>to Warm Storage Service<br/>smart contract]
     
-    Curio_Forward --> Storage_Active[Storage Service Active]
+    Curio_Forward --> Storage_Active[Storage Service Active <br/> curio submits proofs of storage onchain]
     
     Storage_Active --> SP_Settle[Storage Provider<br/>Periodically Settles<br/>Payments]
     
     SP_Settle --> Check_Continue{Continue<br/>Service?}
     
     Check_Continue -->|Yes| Storage_Active
-    Check_Continue -->|No| Shutdown[Either Party<br/>Shuts Down Service<br/>and Payments]
+    Check_Continue -->|No| Shutdown[Storage Provider or client<br/>shuts down service<br/>including payments]
     
     Shutdown --> End([End])
     
     style SP_Init fill:#e1f5fe
     style SP_Reg fill:#e1f5fe
-    style SP_Config fill:#e1f5fe
-    style SP_UI fill:#e1f5fe
     style SP_Run fill:#e1f5fe
     style Client_Upload fill:#fff3e0
     style Client_Sign fill:#fff3e0
