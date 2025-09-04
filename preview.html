@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filecoin Onchain Cloud Storage Provider Flow</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #666;
+            margin-top: 30px;
+        }
+        .mermaid {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .description {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #4CAF50;
+            margin: 20px 0;
+        }
+        ul {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Filecoin Onchain Cloud Storage Provider Flow</h1>
+        
+        <div class="description">
+            <p>This diagram illustrates how storage providers and clients interact in the Filecoin Onchain Cloud decentralized storage system.</p>
+        </div>
+
+        <div class="mermaid">
+flowchart TB
+    Start([Start]) --> SP_Init[Storage Provider<br/>Initializes Curio]
+    
+    SP_Init --> SP_Reg[Register with Onchain<br/>Service Registry]
+    
+    SP_Reg --> SP_Config[Configure Service:<br/>- Specify warm storage<br/>- Register public key<br/>- Set onchain entity]
+    
+    SP_Config --> SP_UI[Configure via<br/>Curio Web UI]
+    
+    SP_UI --> SP_Run[Run Curio with<br/>Public Service]
+    
+    SP_Run --> SP_Ready{Storage Provider<br/>Ready}
+    
+    SP_Ready --> Client_Access[Client Accesses<br/>Curio Public API]
+    
+    Client_Access --> Client_Upload[Client Uploads Data]
+    
+    Client_Upload --> Client_Sign[Client Signs<br/>Payment Transaction]
+    
+    Client_Sign --> Curio_Forward[Curio Forwards Transaction<br/>to Warm Storage<br/>Smart Contract]
+    
+    Curio_Forward --> Storage_Active[Storage Service Active]
+    
+    Storage_Active --> SP_Settle[Storage Provider<br/>Periodically Settles<br/>Payments]
+    
+    SP_Settle --> Check_Continue{Continue<br/>Service?}
+    
+    Check_Continue -->|Yes| Storage_Active
+    Check_Continue -->|No| Shutdown[Either Party<br/>Shuts Down Service<br/>and Payments]
+    
+    Shutdown --> End([End])
+    
+    style SP_Init fill:#e1f5fe
+    style SP_Reg fill:#e1f5fe
+    style SP_Config fill:#e1f5fe
+    style SP_UI fill:#e1f5fe
+    style SP_Run fill:#e1f5fe
+    style Client_Upload fill:#fff3e0
+    style Client_Sign fill:#fff3e0
+    style Client_Access fill:#fff3e0
+    style Curio_Forward fill:#f3e5f5
+    style Storage_Active fill:#c8e6c9
+    style SP_Settle fill:#c8e6c9
+    style Shutdown fill:#ffcdd2
+        </div>
+
+        <h2>Process Overview</h2>
+        
+        <h3>1. Storage Provider Onboarding</h3>
+        <ul>
+            <li>Storage providers run the Curio storage node software</li>
+            <li>Initialize and register with the onchain service registry</li>
+            <li>Specify warm storage service and register public key</li>
+            <li>Configure through Curio's local web UI</li>
+        </ul>
+
+        <h3>2. Service Activation</h3>
+        <ul>
+            <li>Run Curio with public service enabled</li>
+            <li>Opens up public data storage service</li>
+        </ul>
+
+        <h3>3. Client Interaction</h3>
+        <ul>
+            <li>Access Curio's public API</li>
+            <li>Upload data</li>
+            <li>Sign payment transaction</li>
+            <li>Transaction forwarded to smart contract</li>
+        </ul>
+
+        <h3>4. Payment Settlement</h3>
+        <ul>
+            <li>Storage providers periodically settle payments</li>
+            <li>Funds flow from user accounts to storage provider</li>
+        </ul>
+
+        <h3>5. Service Termination</h3>
+        <ul>
+            <li>Either party can terminate the service</li>
+            <li>Service and payments are shut down</li>
+        </ul>
+    </div>
+</body>
+</html>
